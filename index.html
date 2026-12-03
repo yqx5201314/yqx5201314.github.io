@@ -8,15 +8,16 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: "Microsoft Yahei", sans-serif;
-            background: linear-gradient(135deg, #e0f7ff, #f0f7ff);
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #e6f3ff 0%, #f7fbff 50%, #eaf6ff 100%);
             color: #222;
+            line-height: 1.6;
         }
 
         nav {
-            background-color: #2b78d4;
-            padding: 16px 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            background: linear-gradient(90deg, #2b78d4, #4fa3ff);
+            padding: 14px 24px;
+            box-shadow: 0 4px 16px rgba(43,120,212,0.25);
             position: sticky;
             top: 0;
             z-index: 10;
@@ -25,32 +26,34 @@
         nav a {
             color: white;
             text-decoration: none;
-            margin-right: 18px;
-            font-size: 16px;
+            margin-right: 20px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: opacity 0.2s;
         }
 
-        nav a:hover { text-decoration: underline; }
+        nav a:hover { opacity: 0.75; }
 
-        /* 音乐按钮 */
         .music-btn {
             position: fixed;
-            right: 20px;
-            bottom: 20px;
-            width: 52px;
-            height: 52px;
+            right: 22px;
+            bottom: 22px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
             border: none;
-            background-color: #2b78d4;
+            background: linear-gradient(135deg, #2b78d4, #55a6ff);
             color: white;
             font-size: 22px;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(43,120,212,0.4);
+            box-shadow: 0 8px 20px rgba(43,120,212,0.35);
             z-index: 99;
+            transition: transform 0.2s;
         }
 
-        .music-btn.playing {
-            animation: spin 3s linear infinite;
-        }
+        .music-btn:hover { transform: scale(1.08); }
+
+        .music-btn.playing { animation: spin 4s linear infinite; }
 
         @keyframes spin {
             from { transform: rotate(0deg); }
@@ -58,81 +61,96 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 40px auto;
             padding: 0 20px;
         }
 
         .card {
-            background: white;
-            border-radius: 18px;
-            padding: 40px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 44px 36px;
+            box-shadow: 0 10px 30px rgba(43,120,212,0.12);
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,0.6);
         }
 
         h1 {
-            color: #2b78d4;
-            margin-bottom: 12px;
+            background: linear-gradient(90deg, #2b78d4, #55a6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 14px;
             font-size: 30px;
         }
 
+        h2 {
+            color: #2b78d4;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
         .subtitle {
-            color: #666;
-            font-size: 16px;
-            margin-bottom: 26px;
+            color: #7f8c9b;
+            font-size: 15px;
+            margin-bottom: 24px;
         }
 
         .avatar {
-            width: 120px;
-            height: 120px;
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid #2b78d4;
-            margin-bottom: 20px;
+            border: 5px solid white;
+            box-shadow: 0 10px 24px rgba(43,120,212,0.25);
+            margin-bottom: 22px;
         }
 
         p {
-            font-size: 17px;
+            font-size: 16px;
             line-height: 1.9;
             color: #444;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .btn {
             display: inline-block;
-            background-color: #2b78d4;
+            background: linear-gradient(90deg, #2b78d4, #55a6ff);
             color: white;
-            padding: 12px 28px;
+            padding: 13px 32px;
             border-radius: 30px;
             text-decoration: none;
-            font-size: 16px;
-            margin-top: 10px;
+            font-size: 15px;
+            margin-top: 14px;
+            box-shadow: 0 8px 18px rgba(43,120,212,0.3);
+            transition: transform 0.2s;
         }
 
-        .btn:hover { background-color: #1f5fad; }
+        .btn:hover { transform: translateY(-2px); }
 
         .hobby-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
             margin-top: 24px;
         }
 
         .hobby-item {
-            background: #f3f9ff;
-            border-radius: 14px;
-            padding: 22px 12px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            background: linear-gradient(135deg, #ffffff, #eaf6ff);
+            border-radius: 18px;
+            padding: 24px 14px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 14px rgba(43,120,212,0.08);
         }
 
         .hobby-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 14px rgba(43,120,212,0.15);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(43,120,212,0.18);
         }
 
-        .hobby-icon { font-size: 30px; margin-bottom: 10px; }
+        .hobby-icon { font-size: 34px; margin-bottom: 10px; }
 
         .hobby-name {
             font-size: 16px;
@@ -142,71 +160,109 @@
         }
 
         .hobby-desc {
-            font-size: 14px;
-            color: #777;
+            font-size: 13px;
+            color: #7f8c9b;
             line-height: 1.6;
             margin-bottom: 0;
         }
 
         .gallery {
-            background: white;
-            border-radius: 18px;
-            padding: 30px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-            margin-bottom: 30px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 36px 30px;
+            box-shadow: 0 10px 30px rgba(43,120,212,0.12);
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,0.6);
         }
 
-        .gallery h2 {
-            color: #2b78d4;
-            margin-bottom: 20px;
-            text-align: center;
-        }
+        .gallery h2 { text-align: center; }
 
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
+            gap: 18px;
         }
 
         .gallery-item img {
             width: 100%;
             height: 200px;
             object-fit: cover;
-            border-radius: 12px;
-            transition: transform 0.3s ease;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(43,120,212,0.15);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
 
-        .gallery-item img:hover { transform: scale(1.03); }
+        .gallery-item img:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 24px rgba(43,120,212,0.25);
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 24px;
+            text-align: left;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #ffffff, #eaf6ff);
+            border-radius: 18px;
+            padding: 20px 22px;
+            text-decoration: none;
+            color: #2b78d4;
+            font-size: 15px;
+            box-shadow: 0 4px 14px rgba(43,120,212,0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .file-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(43,120,212,0.2);
+        }
+
+        .file-item .file-name { font-weight: 500; }
+
+        .file-item .file-hint {
+            color: #7f8c9b;
+            font-size: 13px;
+        }
 
         .contact-links {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 14px;
-            margin-top: 22px;
+            gap: 16px;
+            margin-top: 24px;
         }
 
         .contact-link {
             display: inline-block;
             border: 2px solid #2b78d4;
             color: #2b78d4;
-            padding: 10px 24px;
+            padding: 11px 26px;
             border-radius: 30px;
             text-decoration: none;
             font-size: 15px;
-            transition: all 0.25s ease;
+            background: white;
+            transition: all 0.3s ease;
         }
 
         .contact-link:hover {
-            background-color: #2b78d4;
+            background: linear-gradient(90deg, #2b78d4, #55a6ff);
             color: white;
+            border-color: transparent;
         }
 
         footer {
             text-align: center;
-            padding: 30px;
-            color: #888;
-            font-size: 14px;
+            padding: 36px;
+            color: #9aa5b1;
+            font-size: 13px;
         }
     </style>
 </head>
@@ -276,14 +332,13 @@
             </div>
         </div>
 
-        <!-- 文件下载板块 -->
         <div class="card" id="files">
             <h1>文件下载</h1>
             <p class="subtitle">点击即可下载</p>
-            <div style="display:flex;flex-direction:column;gap:14px;margin-top:22px;text-align:left;">
-                <a href="1+1武将能力提升.pdf" download style="display:flex;justify-content:space-between;align-items:center;background:#f3f9ff;border-radius:14px;padding:18px 20px;text-decoration:none;color:#2b78d4;font-size:16px;">
-                    <span>📄 1+1武将能力提升.pdf</span>
-                    <span style="color:#888;font-size:14px;">点击下载 ↓</span>
+            <div class="file-list">
+                <a class="file-item" href="1+1武将能力提升.pdf" download>
+                    <span class="file-name">📄 1+1武将能力提升.pdf</span>
+                    <span class="file-hint">点击下载 ↓</span>
                 </a>
             </div>
         </div>
@@ -303,10 +358,9 @@
         © 2026 我的个人网站 · 用 GitHub Pages 制作
     </footer>
 
-    <!-- 背景音乐 -->
     <audio id="bgm" loop>
         <source src="music.mp3" type="audio/mpeg">
-    
+    </audio>
     <button class="music-btn" id="musicBtn" title="播放/暂停音乐">🎵</button>
 
     <script>
