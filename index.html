@@ -10,43 +10,179 @@
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
             font-family: "Microsoft Yahei", sans-serif;
-            background-color: #f0f7ff;
+            background: linear-gradient(135deg, #e0f7ff, #f0f7ff);
             color: #222;
-            padding: 60px 20px;
+            padding: 0;
         }
+
+        nav {
+            background-color: #2b78d4;
+            padding: 16px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
         .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 12px #00000015;
-            text-align:center;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
         h1 {
             color: #2b78d4;
+            margin-bottom: 12px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #2b78d4;
             margin-bottom: 20px;
         }
+
         p {
-            font-size: 18px;
+            font-size: 17px;
             line-height: 1.8;
             color: #444;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
-        .my-img {
+
+        .btn {
+            display: inline-block;
+            background-color: #2b78d4;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #1f5fad;
+        }
+
+        .gallery {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .gallery h2 {
+            color: #2b78d4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .gallery-item img {
             width: 100%;
-            max-width: 500px;
             border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.03);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
+
+    <nav>
+        <a href="#home">首页</a>
+        <a href="#about">关于我</a>
+        <a href="#gallery">照片</a>
+    </nav>
+
     <div class="container">
-        <h1>欢迎来到我的个人网站</h1>
-        <p>这里可以写你的介绍。</p>
-        <img class="my-img" src="风景.jpg" alt="风景图片">
+
+        <div class="card" id="home">
+            <h1>欢迎来到我的个人网站</h1>
+            <p class="subtitle">记录生活，分享风景</p>
+
+            <!-- 如果你有头像，把 head.jpg 换成头像文件名 -->
+            <img class="avatar" src="风景.jpg" alt="头像">
+
+            <p>你好，我喜欢旅行、摄影和记录生活中的美好瞬间。</p>
+            <p>这个小网站用来存放我的个人介绍和照片。</p>
+
+            <a class="btn" href="#gallery">查看我的照片</a>
+        </div>
+
+        <div class="card" id="about">
+            <h1>关于我</h1>
+            <p>这里可以写你的个人介绍，比如：</p>
+            <p>我叫某某某，目前喜欢做……，平时爱好是……，未来希望……</p>
+            <p>你可以随时修改这段文字，改成你自己的真实介绍。</p>
+        </div>
+
+        <div class="gallery" id="gallery">
+            <h2>照片展示</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="风景.jpg" alt="风景1">
+                </div>
+                <!-- 如果你上传了更多图片，可以继续复制下面这行 -->
+                <!--
+                <div class="gallery-item">
+                    <img src="photo2.jpg" alt="风景2">
+                </div>
+                <div class="gallery-item">
+                    <img src="photo3.jpg" alt="风景3">
+                </div>
+                -->
+            </div>
+        </div>
+
     </div>
+
+    <footer>
+        © 2026 我的个人网站 · 用 GitHub Pages 制作
+    </footer>
+
 </body>
 </html>
