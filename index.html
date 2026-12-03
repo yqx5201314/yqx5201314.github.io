@@ -12,10 +12,11 @@
         }
 
         body {
-            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+            font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei", sans-serif;
             background: rgba(255, 246, 236, 0.86);
-            color: #222;
-            line-height: 1.6;
+            color: #544a41;
+            line-height: 1.85;
+            letter-spacing: 0.3px;
             min-height: 100vh;
             transition: background 0.35s ease, color 0.35s ease;
         }
@@ -87,16 +88,16 @@
         }
 
         .container {
-            max-width: 960px;
-            margin: 40px auto;
+            max-width: 940px;
+            margin: 44px auto;
             padding: 0 20px;
         }
 
         .card {
             background: rgba(255,255,255,0.94);
             backdrop-filter: blur(10px);
-            border-radius: 22px;
-            padding: 44px 36px;
+            border-radius: 18px;
+            padding: 52px 44px;
             box-shadow: 0 10px 30px rgba(232,112,58,0.16);
             text-align: center;
             margin-bottom: 28px;
@@ -109,20 +110,25 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 14px;
-            font-size: 30px;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
         }
 
         h2 {
             color: #d9631f;
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
             margin-bottom: 18px;
-            font-size: 22px;
         }
 
         .subtitle {
-            color: #9a8577;
-            font-size: 15px;
-            margin-bottom: 24px;
+            letter-spacing: 1.5px;
+            font-size: 14px;
+            color: #88776a;
+            margin-bottom: 20px;
         }
 
         .avatar {
@@ -137,8 +143,9 @@
 
         p {
             font-size: 16px;
-            line-height: 1.9;
-            color: #4a4038;
+            color: #544a41;
+            letter-spacing: 0.4px;
+            line-height: 1.95;
             margin-bottom: 12px;
         }
 
@@ -150,7 +157,8 @@
             border-radius: 30px;
             text-decoration: none;
             font-size: 15px;
-            margin-top: 14px;
+            letter-spacing: 0.5px;
+            margin-top: 16px;
             box-shadow: 0 8px 18px rgba(232,112,58,0.32);
             transition: transform 0.2s;
         }
@@ -166,8 +174,8 @@
 
         .hobby-item {
             background: linear-gradient(135deg, #ffffff, #fff2e6);
-            border-radius: 18px;
-            padding: 24px 14px;
+            border-radius: 16px;
+            padding: 26px 14px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             box-shadow: 0 4px 14px rgba(232,112,58,0.1);
         }
@@ -177,27 +185,28 @@
             box-shadow: 0 12px 24px rgba(232,112,58,0.22);
         }
 
-        .hobby-icon { font-size: 34px; margin-bottom: 10px; }
+        .hobby-icon { font-size: 32px; margin-bottom: 10px; }
 
         .hobby-name {
-            font-size: 16px;
+            font-size: 15px;
             color: #d9631f;
-            font-weight: bold;
+            font-weight: 600;
+            letter-spacing: 0.5px;
             margin-bottom: 6px;
         }
 
         .hobby-desc {
             font-size: 13px;
-            color: #9a8577;
-            line-height: 1.6;
+            color: #8c7a6c;
+            line-height: 1.7;
             margin-bottom: 0;
         }
 
         .gallery {
             background: rgba(255,255,255,0.94);
             backdrop-filter: blur(10px);
-            border-radius: 22px;
-            padding: 36px 30px;
+            border-radius: 18px;
+            padding: 40px 32px;
             box-shadow: 0 10px 30px rgba(232,112,58,0.16);
             margin-bottom: 28px;
             border: 1px solid rgba(255,255,255,0.7);
@@ -220,7 +229,7 @@
             width: 100%;
             height: auto;
             display: block;
-            border-radius: 16px;
+            border-radius: 14px;
             box-shadow: 0 6px 16px rgba(232,112,58,0.18);
             transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
@@ -237,7 +246,7 @@
         .file-list {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
             margin-top: 24px;
             text-align: left;
         }
@@ -247,7 +256,7 @@
             justify-content: space-between;
             align-items: center;
             background: linear-gradient(135deg, #ffffff, #fff2e6);
-            border-radius: 18px;
+            border-radius: 16px;
             padding: 20px 22px;
             text-decoration: none;
             color: #d9631f;
@@ -264,7 +273,7 @@
         .file-item .file-name { font-weight: 500; }
 
         .file-item .file-hint {
-            color: #9a8577;
+            color: #8c7a6c;
             font-size: 13px;
         }
 
@@ -334,11 +343,13 @@
             padding: 36px;
             color: #7a6555;
             font-size: 13px;
+            letter-spacing: 0.5px;
         }
 
         /* ============ 深色模式 ============ */
         body.dark {
             background: rgba(20, 14, 8, 0.9);
+            color: #e0d2c4;
         }
 
         body.dark nav {
@@ -414,8 +425,8 @@
             <h1>欢迎来到我的个人网站</h1>
             <p class="subtitle">记录生活，分享风景</p>
             <img class="avatar" src="袁千秀11.jpg" alt="头像">
-                       <p>慢慢理解世界，慢慢更新自己。</p>
-                           <p>好好记录，好好生活。</p>
+            <p>慢慢理解世界，慢慢更新自己。</p>
+            <p>好好记录，好好生活。</p>
             <a class="btn" href="#gallery">查看我的照片</a>
         </div>
 
