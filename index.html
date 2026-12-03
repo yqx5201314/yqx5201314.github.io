@@ -702,7 +702,7 @@
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
                         const index = Array.prototype.indexOf.call(galleryItems, entry.target);
-                        entry.target.style.transitionDelay = Math.min(index, 8) * 60 + 'ms';
+                        entry.target.style.transitionDelay = Math.min(index, 8) * 50 + 'ms';
                         entry.target.classList.add('show');
                         photoObserver.unobserve(entry.target);
                     }
