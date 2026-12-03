@@ -5,20 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>我的个人网站</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
             font-family: "Microsoft Yahei", sans-serif;
             background: linear-gradient(135deg, #e0f7ff, #f0f7ff);
             color: #222;
+            padding: 0;
         }
 
         nav {
             background-color: #2b78d4;
             padding: 16px 20px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            position: sticky;
-            top: 0;
         }
 
         nav a {
@@ -28,7 +31,9 @@
             font-size: 16px;
         }
 
-        nav a:hover { text-decoration: underline; }
+        nav a:hover {
+            text-decoration: underline;
+        }
 
         .container {
             max-width: 900px;
@@ -48,13 +53,13 @@
         h1 {
             color: #2b78d4;
             margin-bottom: 12px;
-            font-size: 30px;
+            font-size: 32px;
         }
 
         .subtitle {
             color: #666;
             font-size: 16px;
-            margin-bottom: 26px;
+            margin-bottom: 30px;
         }
 
         .avatar {
@@ -68,9 +73,9 @@
 
         p {
             font-size: 17px;
-            line-height: 1.9;
+            line-height: 1.8;
             color: #444;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .btn {
@@ -84,7 +89,9 @@
             margin-top: 10px;
         }
 
-        .btn:hover { background-color: #1f5fad; }
+        .btn:hover {
+            background-color: #1f5fad;
+        }
 
         .gallery {
             background: white;
@@ -107,13 +114,13 @@
 
         .gallery-item img {
             width: 100%;
-            height: 200px;
-            object-fit: cover;
             border-radius: 12px;
             transition: transform 0.3s ease;
         }
 
-        .gallery-item img:hover { transform: scale(1.03); }
+        .gallery-item img:hover {
+            transform: scale(1.03);
+        }
 
         footer {
             text-align: center;
@@ -136,26 +143,37 @@
         <div class="card" id="home">
             <h1>欢迎来到我的个人网站</h1>
             <p class="subtitle">记录生活，分享风景</p>
+
             <img class="avatar" src="风景.jpg" alt="头像">
+
             <p>你好，我喜欢旅行、摄影和记录生活中的美好瞬间。</p>
             <p>这个小网站用来存放我的个人介绍和照片。</p>
+
             <a class="btn" href="#gallery">查看我的照片</a>
         </div>
 
         <div class="card" id="about">
             <h1>关于我</h1>
-            <p>大家好，我喜欢拍照，喜欢山野、晚霞和海边，</p>
-            <p>热爱记录平凡日子里的温柔风景。</p>
-            <p>希望可以一直保持热爱，奔赴每一场好看的风景。</p>
+            <p>这里可以写你的个人介绍，比如：</p>
+            <p>我喜欢拍照，喜欢收集生活里好看的风景。</p>
+            <p>你随时可以改成自己想说的话。</p>
         </div>
 
         <div class="gallery" id="gallery">
             <h2>照片展示</h2>
             <div class="gallery-grid">
-                <div class="gallery-item"><img src="风景.jpg" alt="风景"></div>
-                <div class="gallery-item"><img src="彩虹.JPG" alt="彩虹"></div>
-                <div class="gallery-item"><img src="海边.jpg" alt="海边"></div>
-                <div class="gallery-item"><img src="袁千秀1.JPG" alt="照片"></div>
+                <div class="gallery-item">
+                    <img src="风景.jpg" alt="风景">
+                </div>
+                <div class="gallery-item">
+                    <img src="彩虹.JPG" alt="彩虹">
+                </div>
+                <div class="gallery-item">
+                    <img src="海边.jpg" alt="海边">
+                </div>
+                <div class="gallery-item">
+                    <img src="袁千秀1.JPG" alt="照片">
+                </div>
             </div>
         </div>
 
