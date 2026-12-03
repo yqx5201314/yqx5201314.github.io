@@ -31,6 +31,32 @@
 
         nav a:hover { text-decoration: underline; }
 
+        /* 音乐按钮 */
+        .music-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: none;
+            background-color: #2b78d4;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(43,120,212,0.4);
+            z-index: 99;
+        }
+
+        .music-btn.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
         .container {
             max-width: 900px;
             margin: 40px auto;
@@ -87,7 +113,6 @@
 
         .btn:hover { background-color: #1f5fad; }
 
-        /* 爱好小卡片 */
         .hobby-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -123,7 +148,6 @@
             margin-bottom: 0;
         }
 
-        /* 相册 */
         .gallery {
             background: white;
             border-radius: 18px;
@@ -154,7 +178,6 @@
 
         .gallery-item img:hover { transform: scale(1.03); }
 
-        /* 联系 */
         .contact-links {
             display: flex;
             flex-wrap: wrap;
@@ -194,6 +217,7 @@
         <a href="#about">关于我</a>
         <a href="#hobby">爱好</a>
         <a href="#gallery">照片</a>
+        <a href="#files">文件</a>
         <a href="#contact">联系</a>
     </nav>
 
@@ -252,13 +276,23 @@
             </div>
         </div>
 
+        <!-- 文件下载板块 -->
+        <div class="card" id="files">
+            <h1>文件下载</h1>
+            <p class="subtitle">点击即可下载</p>
+            <div style="display:flex;flex-direction:column;gap:14px;margin-top:22px;text-align:left;">
+                <a href="1+1武将能力提升.pdf" download style="display:flex;justify-content:space-between;align-items:center;background:#f3f9ff;border-radius:14px;padding:18px 20px;text-decoration:none;color:#2b78d4;font-size:16px;">
+                    <span>📄 1+1武将能力提升.pdf</span>
+                    <span style="color:#888;font-size:14px;">点击下载 ↓</span>
+                </a>
+            </div>
+        </div>
+
         <div class="card" id="contact">
             <h1>联系我</h1>
             <p class="subtitle">欢迎交流，随时给我留言</p>
             <div class="contact-links">
-                <!-- 把邮箱换成你自己的 -->
                 <a class="contact-link" href="mailto:你的邮箱@example.com">✉️ 邮箱</a>
-                <!-- 把链接换成你自己的GitHub主页 -->
                 <a class="contact-link" href="https://github.com/yqx5201314" target="_blank">💻 GitHub</a>
             </div>
         </div>
@@ -268,6 +302,29 @@
     <footer>
         © 2026 我的个人网站 · 用 GitHub Pages 制作
     </footer>
+
+    <!-- 背景音乐 -->
+    <audio id="bgm" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    
+    <button class="music-btn" id="musicBtn" title="播放/暂停音乐">🎵</button>
+
+    <script>
+        const bgm = document.getElementById('bgm');
+        const btn = document.getElementById('musicBtn');
+
+        btn.addEventListener('click', function () {
+            if (bgm.paused) {
+                bgm.play();
+                btn.classList.add('playing');
+                btn.textContent = '⏸';
+            } else {
+                bgm.pause();
+                btn.classList.remove('playing');
+                btn.textContent = '🎵';
+            }
+        });
+    </script>
 
 </body>
 </html>
