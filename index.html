@@ -7,511 +7,433 @@
 <meta name="description" content="个人主页，记录生活、分享风景。">
 <meta name="robots" content="index,follow">
 <style>
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html {
-            background: url('袁千秀11.jpg') center center / cover no-repeat fixed;
-            scroll-behavior: smooth;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+        background: url('袁千秀11.jpg') center center / cover no-repeat fixed;
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei", sans-serif;
+        background: rgba(255, 246, 236, 0.86);
+        color: #544a41;
+        line-height: 1.85;
+        letter-spacing: 0.3px;
+        min-height: 100vh;
+        transition: background 0.35s ease, color 0.35s ease;
+        overflow-x: hidden;
+    }
+    nav {
+        background: linear-gradient(90deg, #e8703a, #ffa552);
+        padding: 14px 24px;
+        box-shadow: 0 4px 16px rgba(232,112,58,0.3);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        animation: navDown 0.7s ease both;
+    }
+    @keyframes navDown {
+        from { transform: translateY(-100%); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-right: 18px;
+        font-size: 15px;
+        font-weight: 500;
+        position: relative;
+        transition: opacity 0.2s;
+    }
+    nav a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 0;
+        height: 2px;
+        background: rgba(255,255,255,0.9);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+    }
+    nav a:hover { opacity: 0.9; }
+    nav a:hover::after { width: 100%; }
+    .theme-btn {
+        background: rgba(255,255,255,0.2);
+        border: none;
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 17px;
+        cursor: pointer;
+        line-height: 1;
+        transition: background 0.3s, transform 0.4s;
+    }
+    .theme-btn:hover {
+        background: rgba(255,255,255,0.34);
+        transform: rotate(20deg) scale(1.08);
+    }
+    .music-btn {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: none;
+        background: linear-gradient(135deg, #e8703a, #ffa552);
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(232,112,58,0.38);
+        z-index: 99;
+        transition: transform 0.3s;
+        animation: btnIn 0.9s ease 0.8s both;
+    }
+    @keyframes btnIn {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    .music-btn:hover { transform: scale(1.1); }
+    .music-btn.playing { animation: spin 4s linear infinite; }
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    .container {
+        max-width: 940px;
+        margin: 44px auto;
+        padding: 0 20px;
+    }
+    /* 滚动进入动画 */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.5s cubic-bezier(0.22, 0.8, 0.3, 1),
+                    transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .card {
+        background: rgba(255,255,255,0.94);
+        backdrop-filter: blur(10px);
+        border-radius: 18px;
+        padding: 52px 44px;
+        box-shadow: 0 10px 30px rgba(232,112,58,0.16);
+        text-align: center;
+        margin-bottom: 28px;
+        border: 1px solid rgba(255,255,255,0.7);
+        transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+    }
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(232,112,58,0.22);
+    }
+    h1 {
+        background: linear-gradient(90deg, #e8703a, #ffa552);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+    h2 {
+        color: #d9631f;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 18px;
+    }
+    .subtitle {
+        letter-spacing: 1.5px;
+        font-size: 14px;
+        color: #88776a;
+        margin-bottom: 20px;
+    }
+    .avatar {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid #fff2e6;
+        box-shadow: 0 12px 30px rgba(232,112,58,0.3);
+        margin-bottom: 24px;
+        animation: floatY 6s ease-in-out infinite, fadeIn 1s ease 0.2s both;
+        transition: box-shadow 0.4s ease;
+    }
+    .avatar:hover {
+        box-shadow: 0 18px 44px rgba(232,112,58,0.42);
+    }
+    @keyframes floatY {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-9px); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.92); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    p {
+        font-size: 16px;
+        color: #544a41;
+        letter-spacing: 0.4px;
+        line-height: 1.95;
+        margin-bottom: 12px;
+    }
+    .btn {
+        display: inline-block;
+        background: linear-gradient(90deg, #e8703a, #ffa552);
+        color: white;
+        padding: 13px 32px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        margin-top: 16px;
+        box-shadow: 0 8px 18px rgba(232,112,58,0.32);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 14px 28px rgba(232,112,58,0.42);
+    }
+    .hobby-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 18px;
+        margin-top: 24px;
+    }
+    .hobby-item {
+        background: linear-gradient(135deg, #ffffff, #fff2e6);
+        border-radius: 16px;
+        padding: 26px 14px;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        box-shadow: 0 4px 14px rgba(232,112,58,0.1);
+    }
+    .hobby-item:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 14px 28px rgba(232,112,58,0.24);
+    }
+    .hobby-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+        display: inline-block;
+        transition: transform 0.4s ease;
+    }
+    .hobby-item:hover .hobby-icon { transform: scale(1.18) rotate(-6deg); }
+    .hobby-name {
+        font-size: 15px;
+        color: #d9631f;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+    .hobby-desc {
+        font-size: 13px;
+        color: #8c7a6c;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+    .gallery {
+        background: rgba(255,255,255,0.94);
+        backdrop-filter: blur(10px);
+        border-radius: 18px;
+        padding: 40px 32px;
+        box-shadow: 0 10px 30px rgba(232,112,58,0.16);
+        margin-bottom: 28px;
+        border: 1px solid rgba(255,255,255,0.7);
+        transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .gallery h2 { text-align: center; }
+    .gallery-grid {
+        column-count: 2;
+        column-gap: 16px;
+    }
+    .gallery-item {
+        break-inside: avoid;
+        margin-bottom: 16px;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .gallery-item.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .gallery-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 14px;
+        box-shadow: 0 6px 16px rgba(232,112,58,0.18);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .gallery-item img:hover {
+        transform: scale(1.04);
+        box-shadow: 0 14px 28px rgba(232,112,58,0.32);
+    }
+    @media (min-width: 700px) {
+        .gallery-grid { column-count: 3; }
+    }
+    .file-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 24px;
+        text-align: left;
+    }
+    .file-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #ffffff, #fff2e6);
+        border-radius: 16px;
+        padding: 20px 22px;
+        text-decoration: none;
+        color: #d9631f;
+        font-size: 15px;
+        box-shadow: 0 4px 14px rgba(232,112,58,0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .file-item:hover {
+        transform: translateY(-4px) translateX(4px);
+        box-shadow: 0 12px 24px rgba(232,112,58,0.24);
+    }
+    .file-item .file-name { font-weight: 500; }
+    .file-item .file-hint {
+        color: #8c7a6c;
+        font-size: 13px;
+        transition: transform 0.3s ease;
+    }
+    .file-item:hover .file-hint { transform: translateX(6px); }
+    .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 24px;
+    }
+    .contact-link {
+        display: inline-block;
+        border: 2px solid #ffa552;
+        color: #d9631f;
+        padding: 11px 26px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 15px;
+        background: white;
+        transition: all 0.35s ease;
+    }
+    .contact-link:hover {
+        background: linear-gradient(90deg, #e8703a, #ffa552);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(232,112,58,0.3);
+    }
+    /* 图片放大预览 */
+    .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.9);
+        z-index: 999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        cursor: zoom-out;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img {
+        max-width: 92%;
+        max-height: 88%;
+        border-radius: 12px;
+        box-shadow: 0 16px 50px rgba(0,0,0,0.6);
+        animation: zoomIn 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+    }
+    @keyframes zoomIn {
+        from { transform: scale(0.86); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    .lightbox-tip {
+        position: absolute;
+        bottom: 28px;
+        color: rgba(255,255,255,0.65);
+        font-size: 13px;
+    }
+    footer {
+        text-align: center;
+        padding: 36px;
+        color: #7a6555;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+    /* ============ 深色模式 ============ */
+    body.dark {
+        background: rgba(20, 14, 8, 0.9);
+        color: #e0d2c4;
+    }
+    body.dark nav {
+        background: linear-gradient(90deg, #8a3f16, #a85a1f);
+    }
+    body.dark .card,
+    body.dark .gallery {
+        background: rgba(42, 30, 19, 0.95);
+        border-color: rgba(255,255,255,0.08);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    body.dark h1 {
+        background: linear-gradient(90deg, #ffb26b, #ffd0a0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    body.dark h2 { color: #ffb26b; }
+    body.dark p { color: #e0d2c4; }
+    body.dark .subtitle { color: #b09a88; }
+    body.dark .avatar { border-color: #3b2919; }
+    body.dark .hobby-item,
+    body.dark .file-item {
+        background: linear-gradient(135deg, #332416, #2a1d12);
+        color: #ffb26b;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    }
+    body.dark .hobby-name { color: #ffb26b; }
+    body.dark .hobby-desc,
+    body.dark .file-item .file-hint { color: #b09a88; }
+    body.dark .contact-link {
+        background: transparent;
+        color: #ffb26b;
+        border-color: #ffb26b;
+    }
+    body.dark .contact-link:hover {
+        background: linear-gradient(90deg, #e8703a, #ffa552);
+        color: #fff;
+        border-color: transparent;
+    }
+    body.dark footer { color: #a08872; }
+    /* 尊重系统「减少动态效果」设置 */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
         }
-
-        body {
-            font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei", sans-serif;
-            background: rgba(255, 246, 236, 0.86);
-            color: #544a41;
-            line-height: 1.85;
-            letter-spacing: 0.3px;
-            min-height: 100vh;
-            transition: background 0.35s ease, color 0.35s ease;
-            overflow-x: hidden;
+        .reveal, .gallery-item {
+            opacity: 1 !important;
+            transform: none !important;
         }
-
-        nav {
-            background: linear-gradient(90deg, #e8703a, #ffa552);
-            padding: 14px 24px;
-            box-shadow: 0 4px 16px rgba(232,112,58,0.3);
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            animation: navDown 0.7s ease both;
-        }
-
-        @keyframes navDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 18px;
-            font-size: 15px;
-            font-weight: 500;
-            position: relative;
-            transition: opacity 0.2s;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -5px;
-            width: 0;
-            height: 2px;
-            background: rgba(255,255,255,0.9);
-            border-radius: 2px;
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover { opacity: 0.9; }
-
-        nav a:hover::after { width: 100%; }
-
-        .theme-btn {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            font-size: 17px;
-            cursor: pointer;
-            line-height: 1;
-            transition: background 0.3s, transform 0.4s;
-        }
-
-        .theme-btn:hover {
-            background: rgba(255,255,255,0.34);
-            transform: rotate(20deg) scale(1.08);
-        }
-
-        .music-btn {
-            position: fixed;
-            right: 22px;
-            bottom: 22px;
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            border: none;
-            background: linear-gradient(135deg, #e8703a, #ffa552);
-            color: white;
-            font-size: 22px;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(232,112,58,0.38);
-            z-index: 99;
-            transition: transform 0.3s;
-            animation: btnIn 0.9s ease 0.8s both;
-        }
-
-        @keyframes btnIn {
-            from { transform: scale(0); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .music-btn:hover { transform: scale(1.1); }
-
-        .music-btn.playing { animation: spin 4s linear infinite; }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .container {
-            max-width: 940px;
-            margin: 44px auto;
-            padding: 0 20px;
-        }
-
-        /* 滚动进入动画 */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.5s cubic-bezier(0.22, 0.8, 0.3, 1),
-                        transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .card {
-            background: rgba(255,255,255,0.94);
-            backdrop-filter: blur(10px);
-            border-radius: 18px;
-            padding: 52px 44px;
-            box-shadow: 0 10px 30px rgba(232,112,58,0.16);
-            text-align: center;
-            margin-bottom: 28px;
-            border: 1px solid rgba(255,255,255,0.7);
-            transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 40px rgba(232,112,58,0.22);
-        }
-
-        h1 {
-            background: linear-gradient(90deg, #e8703a, #ffa552);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-size: 28px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin-bottom: 16px;
-        }
-
-        h2 {
-            color: #d9631f;
-            font-size: 21px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            margin-bottom: 18px;
-        }
-
-        .subtitle {
-            letter-spacing: 1.5px;
-            font-size: 14px;
-            color: #88776a;
-            margin-bottom: 20px;
-        }
-
-        .avatar {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 6px solid #fff2e6;
-            box-shadow: 0 12px 30px rgba(232,112,58,0.3);
-            margin-bottom: 24px;
-            animation: floatY 6s ease-in-out infinite, fadeIn 1s ease 0.2s both;
-            transition: box-shadow 0.4s ease;
-        }
-
-        .avatar:hover {
-            box-shadow: 0 18px 44px rgba(232,112,58,0.42);
-        }
-
-        @keyframes floatY {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-9px); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        p {
-            font-size: 16px;
-            color: #544a41;
-            letter-spacing: 0.4px;
-            line-height: 1.95;
-            margin-bottom: 12px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: linear-gradient(90deg, #e8703a, #ffa552);
-            color: white;
-            padding: 13px 32px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 15px;
-            letter-spacing: 0.5px;
-            margin-top: 16px;
-            box-shadow: 0 8px 18px rgba(232,112,58,0.32);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 14px 28px rgba(232,112,58,0.42);
-        }
-
-        .hobby-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 18px;
-            margin-top: 24px;
-        }
-
-        .hobby-item {
-            background: linear-gradient(135deg, #ffffff, #fff2e6);
-            border-radius: 16px;
-            padding: 26px 14px;
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-            box-shadow: 0 4px 14px rgba(232,112,58,0.1);
-        }
-
-        .hobby-item:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 14px 28px rgba(232,112,58,0.24);
-        }
-
-        .hobby-icon {
-            font-size: 32px;
-            margin-bottom: 10px;
-            display: inline-block;
-            transition: transform 0.4s ease;
-        }
-
-        .hobby-item:hover .hobby-icon { transform: scale(1.18) rotate(-6deg); }
-
-        .hobby-name {
-            font-size: 15px;
-            color: #d9631f;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-
-        .hobby-desc {
-            font-size: 13px;
-            color: #8c7a6c;
-            line-height: 1.7;
-            margin-bottom: 0;
-        }
-
-        .gallery {
-            background: rgba(255,255,255,0.94);
-            backdrop-filter: blur(10px);
-            border-radius: 18px;
-            padding: 40px 32px;
-            box-shadow: 0 10px 30px rgba(232,112,58,0.16);
-            margin-bottom: 28px;
-            border: 1px solid rgba(255,255,255,0.7);
-            transition: background 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .gallery h2 { text-align: center; }
-
-        .gallery-grid {
-            column-count: 2;
-            column-gap: 16px;
-        }
-
-        .gallery-item {
-            break-inside: avoid;
-            margin-bottom: 16px;
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .gallery-item.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 14px;
-            box-shadow: 0 6px 16px rgba(232,112,58,0.18);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .gallery-item img:hover {
-            transform: scale(1.04);
-            box-shadow: 0 14px 28px rgba(232,112,58,0.32);
-        }
-
-        @media (min-width: 700px) {
-            .gallery-grid { column-count: 3; }
-        }
-
-        .file-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-top: 24px;
-            text-align: left;
-        }
-
-        .file-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(135deg, #ffffff, #fff2e6);
-            border-radius: 16px;
-            padding: 20px 22px;
-            text-decoration: none;
-            color: #d9631f;
-            font-size: 15px;
-            box-shadow: 0 4px 14px rgba(232,112,58,0.12);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .file-item:hover {
-            transform: translateY(-4px) translateX(4px);
-            box-shadow: 0 12px 24px rgba(232,112,58,0.24);
-        }
-
-        .file-item .file-name { font-weight: 500; }
-
-        .file-item .file-hint {
-            color: #8c7a6c;
-            font-size: 13px;
-            transition: transform 0.3s ease;
-        }
-
-        .file-item:hover .file-hint { transform: translateX(6px); }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 24px;
-        }
-
-        .contact-link {
-            display: inline-block;
-            border: 2px solid #ffa552;
-            color: #d9631f;
-            padding: 11px 26px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 15px;
-            background: white;
-            transition: all 0.35s ease;
-        }
-
-        .contact-link:hover {
-            background: linear-gradient(90deg, #e8703a, #ffa552);
-            color: white;
-            border-color: transparent;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 22px rgba(232,112,58,0.3);
-        }
-
-        /* 图片放大预览 */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.9);
-            z-index: 999;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            cursor: zoom-out;
-        }
-
-        .lightbox.show { display: flex; }
-
-        .lightbox img {
-            max-width: 92%;
-            max-height: 88%;
-            border-radius: 12px;
-            box-shadow: 0 16px 50px rgba(0,0,0,0.6);
-            animation: zoomIn 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
-        }
-
-        @keyframes zoomIn {
-            from { transform: scale(0.86); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .lightbox-tip {
-            position: absolute;
-            bottom: 28px;
-            color: rgba(255,255,255,0.65);
-            font-size: 13px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 36px;
-            color: #7a6555;
-            font-size: 13px;
-            letter-spacing: 0.5px;
-        }
-
-        /* ============ 深色模式 ============ */
-        body.dark {
-            background: rgba(20, 14, 8, 0.9);
-            color: #e0d2c4;
-        }
-
-        body.dark nav {
-            background: linear-gradient(90deg, #8a3f16, #a85a1f);
-        }
-
-        body.dark .card,
-        body.dark .gallery {
-            background: rgba(42, 30, 19, 0.95);
-            border-color: rgba(255,255,255,0.08);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        body.dark h1 {
-            background: linear-gradient(90deg, #ffb26b, #ffd0a0);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        body.dark h2 { color: #ffb26b; }
-
-        body.dark p { color: #e0d2c4; }
-
-        body.dark .subtitle { color: #b09a88; }
-
-        body.dark .avatar { border-color: #3b2919; }
-
-        body.dark .hobby-item,
-        body.dark .file-item {
-            background: linear-gradient(135deg, #332416, #2a1d12);
-            color: #ffb26b;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-        }
-
-        body.dark .hobby-name { color: #ffb26b; }
-
-        body.dark .hobby-desc,
-        body.dark .file-item .file-hint { color: #b09a88; }
-
-        body.dark .contact-link {
-            background: transparent;
-            color: #ffb26b;
-            border-color: #ffb26b;
-        }
-
-        body.dark .contact-link:hover {
-            background: linear-gradient(90deg, #e8703a, #ffa552);
-            color: #fff;
-            border-color: transparent;
-        }
-
-        body.dark footer { color: #a08872; }
-
-        /* 尊重系统「减少动态效果」设置 */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-            .reveal, .gallery-item {
-                opacity: 1 !important;
-                transform: none !important;
-            }
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
-
     <nav>
         <div>
             <a href="#home">首页</a>
@@ -523,9 +445,7 @@
         </div>
         <button class="theme-btn" id="themeBtn" title="切换深色模式">🌙</button>
     </nav>
-
     <div class="container">
-
         <div class="card reveal" id="home">
             <h1>欢迎来到我的个人网站</h1>
             <p class="subtitle">记录生活，分享风景</p>
@@ -534,13 +454,11 @@
             <p>好好记录，好好生活。</p>
             <a class="btn" href="#gallery">查看我的照片</a>
         </div>
-
         <div class="card reveal" id="about">
             <h1>关于我</h1>
             <p>以前总觉得来日方长，什么都还有机会。</p>
             <p>现在才知道，人心易变，挥挥手便是无期。</p>
         </div>
-
         <div class="card reveal" id="hobby">
             <h1>我的爱好</h1>
             <p class="subtitle">这些事情让我感到放松</p>
@@ -567,13 +485,9 @@
                 </div>
             </div>
         </div>
-
         <div class="gallery reveal" id="gallery">
             <h2>照片展示</h2>
             <div class="gallery-grid">
-                <div class="gallery-item"><img src="风景.jpg" alt="风景"></div>
-                <div class="gallery-item"><img src="彩虹.jpg" alt="彩虹"></div>
-                <div class="gallery-item"><img src="海边.jpg" alt="海边"></div>
                 <div class="gallery-item"><img src="袁千秀1.jpg" alt="袁千秀1"></div>
                 <div class="gallery-item"><img src="袁千秀2.jpg" alt="袁千秀2"></div>
                 <div class="gallery-item"><img src="袁千秀3.jpg" alt="袁千秀3"></div>
@@ -585,9 +499,9 @@
                 <div class="gallery-item"><img src="袁千秀9.jpg" alt="袁千秀9"></div>
                 <div class="gallery-item"><img src="袁千秀10.jpg" alt="袁千秀10"></div>
                 <div class="gallery-item"><img src="袁千秀11.jpg" alt="袁千秀11"></div>
+                <div class="gallery-item"><img src="陈丽萍1.jpg" alt="陈丽萍1"></div>
             </div>
         </div>
-
         <div class="card reveal" id="files">
             <h1>文件下载</h1>
             <p class="subtitle">点击即可下载</p>
@@ -598,7 +512,6 @@
                 </a>
             </div>
         </div>
-
         <div class="card reveal" id="contact">
             <h1>联系我</h1>
             <p class="subtitle">欢迎交流，随时给我留言</p>
@@ -607,28 +520,22 @@
                 <a class="contact-link" href="https://github.com/yqx5201314" target="_blank">💻 GitHub</a>
             </div>
         </div>
-
     </div>
-
     <footer>
         © 2026 我的个人网站 · 用 GitHub Pages 制作
     </footer>
-
     <audio id="bgm" loop>
         <source src="music.mp3" type="audio/mpeg">
-    </audio>
+    
     <button class="music-btn" id="musicBtn" title="播放/暂停音乐">🎵</button>
-
     <div class="lightbox" id="lightbox">
         <img src="" alt="预览">
         <div class="lightbox-tip">点击任意处关闭</div>
     </div>
-
     <script>
         // 音乐播放
         const bgm = document.getElementById('bgm');
         const musicBtn = document.getElementById('musicBtn');
-
         musicBtn.addEventListener('click', function () {
             if (bgm.paused) {
                 bgm.play();
@@ -640,11 +547,9 @@
                 musicBtn.textContent = '🎵';
             }
         });
-
         // 图片放大预览
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = lightbox.querySelector('img');
-
         document.querySelectorAll('.gallery-item img').forEach(function (img) {
             img.style.cursor = 'zoom-in';
             img.addEventListener('click', function () {
@@ -652,33 +557,26 @@
                 lightbox.classList.add('show');
             });
         });
-
         lightbox.addEventListener('click', function () {
             lightbox.classList.remove('show');
         });
-
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') lightbox.classList.remove('show');
         });
-
         // 深色模式
         const themeBtn = document.getElementById('themeBtn');
-
         if (localStorage.getItem('theme') === 'dark') {
             document.body.classList.add('dark');
             themeBtn.textContent = '☀️';
         }
-
         themeBtn.addEventListener('click', function () {
             document.body.classList.toggle('dark');
             const isDark = document.body.classList.contains('dark');
             themeBtn.textContent = isDark ? '☀️' : '🌙';
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
         });
-
         // 滚动淡入：区块进入视野时出现
         const revealItems = document.querySelectorAll('.reveal');
-
         if ('IntersectionObserver' in window) {
             const revealObserver = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
@@ -688,7 +586,6 @@
                     }
                 });
             }, { threshold: 0.12 });
-
             revealItems.forEach(function (item) {
                 revealObserver.observe(item);
             });
@@ -697,10 +594,8 @@
                 item.classList.add('visible');
             });
         }
-
         // 相册照片逐张淡入
         const galleryItems = document.querySelectorAll('.gallery-item');
-
         if ('IntersectionObserver' in window) {
             const photoObserver = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
@@ -712,7 +607,6 @@
                     }
                 });
             }, { threshold: 0.1 });
-
             galleryItems.forEach(function (item) {
                 photoObserver.observe(item);
             });
@@ -722,6 +616,5 @@
             });
         }
     </script>
-
 </body>
 </html>
